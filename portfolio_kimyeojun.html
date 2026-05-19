@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>김여준 포트폴리오</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f9f9f7;
+    --surface: #ffffff;
+    --surface2: #f2f2ef;
+    --border: rgba(0,0,0,0.08);
+    --border2: rgba(0,0,0,0.14);
+    --text: #1a1a18;
+    --text2: #555550;
+    --text3: #999994;
+    --accent: #2563eb;
+    --accent-bg: #eff6ff;
+    --green: #16a34a;
+    --green-bg: #f0fdf4;
+    --purple: #7c3aed;
+    --purple-bg: #f5f3ff;
+    --amber: #d97706;
+    --amber-bg: #fffbeb;
+    --teal: #0f766e;
+    --teal-bg: #f0fdfa;
+    --max: 760px;
+    --r: 10px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(249,249,247,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+  }
+  .nav-inner {
+    max-width: var(--max);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 52px;
+    gap: 16px;
+  }
+  .nav-name { font-size: 14px; font-weight: 700; letter-spacing: -0.01em; color: var(--text); }
+  .nav-links { display: flex; gap: 20px; }
+  .nav-links a { font-size: 13px; color: var(--text2); text-decoration: none; transition: color 0.15s; }
+  .nav-links a:hover { color: var(--text); }
+
+  /* LAYOUT */
+  main { max-width: var(--max); margin: 0 auto; padding: 0 24px 80px; }
+
+  section { padding: 56px 0 0; }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text3);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  /* HERO */
+  .hero { padding: 72px 0 0; }
+  .hero-eyebrow {
+    font-size: 13px;
+    color: var(--text3);
+    margin-bottom: 14px;
+    font-family: 'DM Mono', monospace;
+  }
+  .hero-title {
+    font-size: clamp(28px, 5vw, 40px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 20px;
+  }
+  .hero-title span { color: var(--accent); }
+  .hero-sub {
+    font-size: 15px;
+    color: var(--text2);
+    line-height: 1.8;
+    max-width: 560px;
+    margin-bottom: 24px;
+  }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
+  .hero-contact { display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero-contact a {
+    font-size: 13px;
+    color: var(--text2);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: color 0.15s;
+  }
+  .hero-contact a:hover { color: var(--accent); }
+  .hero-divider {
+    width: 40px; height: 3px;
+    background: var(--accent);
+    border-radius: 2px;
+    margin: 40px 0 0;
+  }
+
+  /* BADGE */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .badge-blue { background: var(--accent-bg); color: #1d4ed8; }
+  .badge-green { background: var(--green-bg); color: #15803d; }
+  .badge-purple { background: var(--purple-bg); color: #6d28d9; }
+  .badge-amber { background: var(--amber-bg); color: #b45309; }
+  .badge-teal { background: var(--teal-bg); color: #0f766e; }
+  .badge-gray { background: var(--surface2); color: var(--text2); }
+
+  /* STACK */
+  .stack-grid { display: flex; flex-direction: column; gap: 16px; }
+  .stack-row { display: flex; gap: 10px; align-items: flex-start; flex-wrap: wrap; }
+  .stack-category {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text3);
+    min-width: 80px;
+    padding-top: 5px;
+    font-family: 'DM Mono', monospace;
+    flex-shrink: 0;
+  }
+  .stack-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  /* PROJECT CARD */
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 28px;
+    margin-bottom: 20px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .project-card:hover {
+    border-color: var(--border2);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  }
+  .project-meta {
+    font-size: 12px;
+    color: var(--text3);
+    font-family: 'DM Mono', monospace;
+    margin-bottom: 8px;
+  }
+  .project-title {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+  .project-subtitle {
+    font-size: 14px;
+    color: var(--text2);
+    margin-bottom: 16px;
+    line-height: 1.6;
+  }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+  .project-divider { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+  .project-section-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 12px;
+  }
+
+  /* PROBLEM BOX */
+  .problem-box {
+    background: var(--accent-bg);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.75;
+    margin-bottom: 20px;
+  }
+
+  /* ROLE ITEMS */
+  .role-list { display: flex; flex-direction: column; gap: 14px; }
+  .role-item { display: flex; gap: 12px; }
+  .role-dot {
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    margin-top: 8px;
+    flex-shrink: 0;
+  }
+  .role-content { flex: 1; }
+  .role-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+  .role-body { font-size: 13px; color: var(--text2); line-height: 1.75; }
+
+  /* METRICS */
+  .metrics-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0; }
+  .metric-box { background: var(--surface2); border-radius: 8px; padding: 14px; text-align: center; }
+  .metric-val { font-size: 22px; font-weight: 700; color: var(--green); font-family: 'DM Mono', monospace; }
+  .metric-val.neutral { color: var(--text); }
+  .metric-label { font-size: 11px; color: var(--text3); margin-top: 3px; line-height: 1.4; }
+
+  /* COMPARE TABLE */
+  .compare-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 12px 0; }
+  .compare-table th {
+    padding: 8px 12px;
+    font-size: 11px; font-weight: 600;
+    color: var(--text3);
+    text-align: right;
+    border-bottom: 1px solid var(--border);
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .compare-table th:first-child { text-align: left; }
+  .compare-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: right;
+    color: var(--text2);
+  }
+  .compare-table td:first-child { text-align: left; font-size: 12px; }
+  .winner { background: #f0fdf4; }
+  .winner td { color: #15803d; font-weight: 600; }
+  .winner-head { background: #dcfce7; color: #15803d !important; }
+
+  /* CHALLENGE */
+  .challenge-box {
+    background: var(--amber-bg);
+    border: 1px solid #fde68a;
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.75;
+  }
+  .challenge-tag {
+    display: inline-block;
+    font-size: 11px; font-weight: 600;
+    background: #fef3c7; color: var(--amber);
+    padding: 2px 8px; border-radius: 10px;
+    margin-bottom: 8px;
+  }
+
+  /* ARCH */
+  .arch-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0; }
+  .arch-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    text-align: center;
+  }
+  .arch-icon { font-size: 20px; margin-bottom: 6px; }
+  .arch-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .arch-desc { font-size: 11px; color: var(--text3); line-height: 1.5; }
+
+  /* RESEARCH */
+  .research-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 28px;
+  }
+
+  /* EDUCATION */
+  .edu-list { display: flex; flex-direction: column; gap: 0; }
+  .edu-item {
+    display: flex;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .edu-item:last-child { border-bottom: none; }
+  .edu-year {
+    font-size: 12px;
+    color: var(--text3);
+    font-family: 'DM Mono', monospace;
+    min-width: 80px;
+    padding-top: 2px;
+    flex-shrink: 0;
+  }
+  .edu-school { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+  .edu-dept { font-size: 13px; color: var(--text2); }
+  .edu-note {
+    display: inline-block;
+    font-size: 11px; font-weight: 600;
+    background: var(--accent-bg); color: var(--accent);
+    padding: 2px 8px; border-radius: 10px;
+    margin-top: 6px;
+  }
+
+  /* SCREENSHOT NOTE */
+  .screenshot-note {
+    background: var(--surface2);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--text2);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  /* INSIGHT */
+  .insight-box {
+    background: var(--surface2);
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.8;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 24px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text3);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero { animation: fadeUp 0.5s ease both; }
+
+  @media (max-width: 600px) {
+    .metrics-row { grid-template-columns: 1fr 1fr; }
+    .arch-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .stack-category { min-width: 60px; font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <span class="nav-name">김여준</span>
+    <div class="nav-links">
+      <a href="#projects">프로젝트</a>
+      <a href="#research">연구</a>
+      <a href="#education">학력</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="hero-eyebrow">김여준 · Kim Yeojun</p>
+    <h1 class="hero-title">처음 해보는 일이라도,<br><span>끝은 냅니다.</span></h1>
+    <p class="hero-sub">전자공학에서 소프트웨어로 편입한 뒤, AR 앱부터 Wi-Fi 강화학습 시뮬레이터, 의료 이미지 전처리까지 — 낯선 기술 앞에서 멈춘 적이 없었습니다. 모르는 것은 파고들고, 필요한 것은 만들어내는 방식으로 여기까지 왔습니다.</p>
+    <div class="hero-tags">
+      <span class="badge badge-blue">AI / ML</span>
+      <span class="badge badge-blue">Computer Vision</span>
+      <span class="badge badge-teal">AR / iOS</span>
+      <span class="badge badge-teal">강화학습</span>
+      <span class="badge badge-purple">풀스택 시연 시스템</span>
+    </div>
+    <div class="hero-contact">
+      <a href="mailto:rladuwns1917@naver.com">✉ rladuwns1917@naver.com</a>
+      <a href="https://github.com/zx462" target="_blank">⌥ github.com/zx462</a>
+    </div>
+    <div class="hero-divider"></div>
+  </section>
+
+  <!-- STACK -->
+  <section id="stack">
+    <p class="section-label">기술 스택</p>
+    <div class="stack-grid">
+      <div class="stack-row">
+        <span class="stack-category">언어</span>
+        <div class="stack-badges">
+          <span class="badge badge-blue">Python</span>
+          <span class="badge badge-blue">C#</span>
+          <span class="badge badge-blue">JavaScript</span>
+          <span class="badge badge-blue">HTML / CSS</span>
+        </div>
+      </div>
+      <div class="stack-row">
+        <span class="stack-category">AI / ML</span>
+        <div class="stack-badges">
+          <span class="badge badge-purple">PyTorch</span>
+          <span class="badge badge-purple">YOLOv10</span>
+          <span class="badge badge-purple">MAPPO</span>
+          <span class="badge badge-purple">nnU-Net</span>
+          <span class="badge badge-purple">SimpleITK</span>
+        </div>
+      </div>
+      <div class="stack-row">
+        <span class="stack-category">AR / 모바일</span>
+        <div class="stack-badges">
+          <span class="badge badge-teal">Unity</span>
+          <span class="badge badge-teal">ARKit</span>
+          <span class="badge badge-teal">VPS</span>
+          <span class="badge badge-teal">iOS / Xcode</span>
+        </div>
+      </div>
+      <div class="stack-row">
+        <span class="stack-category">웹 / 백엔드</span>
+        <div class="stack-badges">
+          <span class="badge badge-amber">Python HTTP Server</span>
+          <span class="badge badge-amber">SSE</span>
+          <span class="badge badge-amber">Vanilla JS</span>
+        </div>
+      </div>
+      <div class="stack-row">
+        <span class="stack-category">도구</span>
+        <div class="stack-badges">
+          <span class="badge badge-gray">Git / GitHub</span>
+          <span class="badge badge-gray">Google Colab</span>
+          <span class="badge badge-gray">3D Slicer</span>
+          <span class="badge badge-gray">Xcode</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <p class="section-label">프로젝트</p>
+
+    <!-- KIT-FIND -->
+    <div class="project-card">
+      <p class="project-meta">캡스톤 디자인 1 · 팀 프로젝트 (4인)</p>
+      <h2 class="project-title">KIT-FIND</h2>
+      <p class="project-subtitle">금오공과대학교 캠퍼스 특화 AI·AR 기반 스마트 분실물 탐지 iOS 앱</p>
+      <div class="project-tags">
+        <span class="badge badge-blue">YOLOv10</span>
+        <span class="badge badge-blue">Unity</span>
+        <span class="badge badge-teal">ARKit</span>
+        <span class="badge badge-teal">VPS</span>
+        <span class="badge badge-teal">iOS / Xcode</span>
+        <span class="badge badge-purple">Computer Vision</span>
+        <span class="badge badge-amber">Custom Dataset</span>
+      </div>
+
+      <div class="problem-box">
+        넓은 캠퍼스에서 물건을 잃어버리면, 문자 설명이나 2D 지도만으로는 "어디쯤"인지 감이 안 잡힌다. 카메라를 갖다 대면 바로 길을 안내해주는 AR 방식이 더 직관적일 거라고 생각했다.
+      </div>
+
+      <p class="project-section-title">담당 역할</p>
+      <div class="role-list">
+        <div class="role-item">
+          <div class="role-dot"></div>
+          <div class="role-content">
+            <p class="role-title">커스텀 데이터셋 구축</p>
+            <p class="role-body">캠퍼스에서 자주 잃어버리는 9가지 분실물(휴대폰, 이어버드, 시계, 안경, 모자, 가방, 지갑, 신분증, 충전기)을 직접 선정하고 캠퍼스 실내 조명·환경에 맞는 이미지를 수집했다.</p>
+          </div>
+        </div>
+        <div class="role-item">
+          <div class="role-dot"></div>
+          <div class="role-content">
+            <p class="role-title">모델 비교 실험 및 YOLOv10 채택</p>
+            <p class="role-body">YOLOv8s, Faster R-CNN(ResNet-50), YOLOv10s를 동일 조건(Colab T4)에서 학습·비교했다. 모바일 실시간 추론 환경에서 정확도·속도·모델 경량화 세 측면을 모두 고려해 YOLOv10s를 최종 선택했다.</p>
+          </div>
+        </div>
+        <div class="role-item">
+          <div class="role-dot"></div>
+          <div class="role-content">
+            <p class="role-title">AR 프론트엔드 단독 담당</p>
+            <p class="role-body">Unity + ARKit + VPS를 연결해 카메라 화면 위에 분실물 위치를 안내하는 AR 인터페이스를 구성했다.</p>
+          </div>
+        </div>
+        <div class="role-item">
+          <div class="role-dot"></div>
+          <div class="role-content">
+            <p class="role-title">모바일 성능 최적화</p>
+            <p class="role-body">AR 렌더링과 AI 추론 동시 구동 시 발생하는 성능 병목을 해결했다. 외부 카메라 플러그인을 Unity 기본 웹캠 API로 교체하고 AI 추론 필요 프레임만 추출하는 파이프라인으로 재구성해 AR과 탐지가 끊김 없이 동작하도록 했다.</p>
+          </div>
+        </div>
+        <div class="role-item">
+          <div class="role-dot"></div>
+          <div class="role-content">
+            <p class="role-title">Xcode 빌드 및 실기기 구동</p>
+            <p class="role-body">Xcode로 iOS 앱을 빌드하고 실제 iPhone에서 카메라·AR 기능을 테스트했다. (실기기 사이드로딩)</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-divider"></div>
+      <p class="project-section-title">모델 비교 실험 결과 (Colab T4 · 동일 조건)</p>
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>지표</th>
+            <th class="winner-head">YOLOv10s ✓</th>
+            <th>YOLOv8s</th>
+            <th>Faster R-CNN</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="winner"><td>mAP@.5 (정확도)</td><td>0.983</td><td>0.976</td><td>0.959</td></tr>
+          <tr class="winner"><td>mAP@.5:.95 (정교함)</td><td>0.884</td><td>0.863</td><td>0.726</td></tr>
+          <tr class="winner"><td>F1-Score</td><td>0.962</td><td>0.957</td><td>0.951</td></tr>
+          <tr class="winner"><td>FPS (추론 속도)</td><td>104</td><td>92</td><td>11</td></tr>
+          <tr class="winner"><td>Parameters</td><td>7.2M</td><td>11.1M</td><td>41.3M</td></tr>
+          <tr class="winner"><td>학습 수렴</td><td>수렴 (111 Epoch)</td><td>수렴 (120 Epoch)</td><td>미수렴 (12 Epoch)</td></tr>
+        </tbody>
+      </table>
+
+      <div class="project-divider"></div>
+      <p class="project-section-title">기술적 도전</p>
+      <div class="challenge-box">
+        <span class="challenge-tag">병목 해결</span><br>
+        AR 렌더링과 AI 실시간 추론이 한 기기에서 동시에 돌아가야 하는 구조에서, 외부 카메라 플러그인의 프레임 처리 오버헤드가 전체 앱을 버벅이게 했다. Unity 기본 웹캠 API로 교체하고 추론에 필요한 프레임만 뽑아내는 구조로 바꿨더니 AR 화면 끊김과 탐지 지연이 모두 해소됐다.
+      </div>
+
+      <div class="screenshot-note">
+        📱 실제 iPhone 구동 화면 — 층·위치 선택 후 AR 길 안내 시작 (스크린샷 · 시연 영상 첨부)
+      </div>
+    </div>
+
+    <!-- CAPSTONE 2 -->
+    <div class="project-card">
+      <p class="project-meta">캡스톤 디자인 2 · 팀 프로젝트 (4인) · Wi-Fi 연구실 협업</p>
+      <h2 class="project-title">Adaptive RL-Based Uplink Access<br>for Wi-Fi 7 with Heterogeneous Devices</h2>
+      <p class="project-subtitle">MLD·SLD 이종 기기가 공존하는 Wi-Fi 7 환경에서 기존 BEB를 강화학습으로 대체해 채널 처리율을 높이는 연구 및 시연 시스템</p>
+      <div class="project-tags">
+        <span class="badge badge-blue">Python</span>
+        <span class="badge badge-blue">MAPPO</span>
+        <span class="badge badge-teal">Wi-Fi 7 (802.11be)</span>
+        <span class="badge badge-teal">Python HTTP Server</span>
+        <span class="badge badge-purple">SSE 실시간 스트리밍</span>
+        <span class="badge badge-amber">Vanilla JS</span>
+      </div>
+
+      <div class="problem-box">
+        Wi-Fi 7에서 MLD는 여러 링크를 동시에 쓰지만 SLD는 하나만 쓸 수 있다. 기존 BEB 방식에서는 이 차이로 SLD의 채널 접근 기회가 크게 줄어들고 전체 처리율도 최적화되지 않는 문제가 있었다. 강화학습으로 MLD의 채널 접근 정책을 학습시켜 이 문제를 해결하고자 했다.
+      </div>
+
+      <p class="project-section-title">담당 역할</p>
+      <div class="role-list">
+        <div class="role-item">
+          <div class="role-dot"></div>
+          <div class="role-content">
+            <p class="role-title">Wi-Fi 채널 접근 시뮬레이션 환경</p>
+            <p class="role-body">슬롯 단위 Wi-Fi 채널 시뮬레이션 환경을 담당했다. MLD는 학습된 RL 정책(MAPPO actor.pt)으로 동작하고 SLD는 BEB로 동작하는 이종 공존 구조로, 슬롯마다 Success / Collision / Idle 판정, TXOP 관리, 처리율 집계까지 포함한 전체 evaluation 파이프라인을 구성했다.</p>
+          </div>
+        </div>
+        <div class="role-item">
+          <div class="role-dot"></div>
+          <div class="role-content">
+            <p class="role-title">Python 백엔드 서버</p>
+            <p class="role-body">외부 프레임워크 없이 Python 내장 http.server로 백엔드를 구성했다. BEB와 RL 평가 스크립트를 subprocess로 실행하면서 각 episode 출력을 파싱해 SSE로 프론트에 실시간 전달하는 구조이며, threading과 lock으로 두 평가의 동시 실행을 관리했다.</p>
+          </div>
+        </div>
+        <div class="role-item">
+          <div class="role-dot"></div>
+          <div class="role-content">
+            <p class="role-title">실시간 비교 대시보드</p>
+            <p class="role-body">바닐라 HTML/CSS/JS로 시연용 대시보드를 완성했다. 평가 진행 중 BEB·RL 처리율이 실시간으로 업데이트되는 게이지와 그래프, 완료 후 System/MLD/SLD Mbps 비교 차트, Success/Collision Rate, 상세 수치 테이블까지 한 화면에 구성했다. 최종 발표 시연에서 사용된 화면이다.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-divider"></div>
+      <p class="project-section-title">시스템 구조</p>
+      <div class="arch-grid">
+        <div class="arch-box">
+          <div class="arch-icon">⚙️</div>
+          <div class="arch-title">시뮬레이션 엔진</div>
+          <div class="arch-desc">슬롯 단위 Wi-Fi 채널<br>BEB / RL evaluation</div>
+        </div>
+        <div class="arch-box">
+          <div class="arch-icon">🖥</div>
+          <div class="arch-title">Python HTTP 서버</div>
+          <div class="arch-desc">subprocess + SSE<br>실시간 결과 스트리밍</div>
+        </div>
+        <div class="arch-box">
+          <div class="arch-icon">📊</div>
+          <div class="arch-title">웹 대시보드</div>
+          <div class="arch-desc">바닐라 JS 실시간 차트<br>BEB vs RL 시각화</div>
+        </div>
+      </div>
+
+      <div class="project-divider"></div>
+      <p class="project-section-title">최종 성능 결과 (BEB 대비 RL)</p>
+      <div class="metrics-row">
+        <div class="metric-box">
+          <div class="metric-val">+18.2%</div>
+          <div class="metric-label">시스템 처리율 향상<br>(m15_s4 기준)</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">2~3×</div>
+          <div class="metric-label">SLD 처리율 향상<br>(전 조합 공통)</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val neutral">15가지</div>
+          <div class="metric-label">MLD·SLD 조합에서<br>일관된 성능 우위</div>
+        </div>
+      </div>
+      <p style="font-size:12px; color:var(--text3); margin-top:8px;">* Collision Rate 13.6% → 9.6% 감소. m10~m30, s2~s10 전 조합에서 RL이 BEB 상회.</p>
+
+      <div class="project-divider"></div>
+      <p class="project-section-title">기술적 도전</p>
+      <div class="challenge-box">
+        <span class="challenge-tag">외부 라이브러리 없이 SSE 구성</span><br>
+        평가 스크립트가 subprocess로 실행되면서 출력이 실시간으로 흘러나오는 구조에서, 이를 프론트엔드에 지연 없이 전달하는 것이 핵심 과제였다. Flask 없이 Python 내장 HTTP 서버만으로 SSE를 구성하고, 두 평가(BEB/RL)가 동시에 진행될 때 threading과 lock으로 상태를 관리하는 방식으로 해결했다.
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEARCH -->
+  <section id="research">
+    <p class="section-label">연구 경험</p>
+    <div class="research-card">
+      <p class="project-meta">학부연구생 · AIPA(AI Pattern Analysis) 연구실 · 약 1년</p>
+      <h2 class="project-title" style="font-size:18px;">딥러닝 기반 3D 의료 이미지 신장 분할 (Segmentation)</h2>
+      <p class="project-subtitle">MRI/CT 데이터에서 신장 영역을 자동으로 추출하는 AI 보조 진단 파이프라인 구축 프로젝트 참여</p>
+      <div class="project-tags">
+        <span class="badge badge-blue">Python</span>
+        <span class="badge badge-blue">SimpleITK</span>
+        <span class="badge badge-teal">nnU-Net</span>
+        <span class="badge badge-teal">NIfTI / 3D Medical Imaging</span>
+        <span class="badge badge-purple">3D Slicer</span>
+        <span class="badge badge-green">Image Registration</span>
+      </div>
+
+      <div class="problem-box">
+        환자마다 MRI/CT 촬영 장비와 조건이 달라 해상도, Voxel spacing, 좌표계가 제각각이다. 이 상태로 모델을 학습시키면 정확도가 크게 떨어지기 때문에 강건한 전처리 파이프라인이 필수였다.
+      </div>
+
+      <div class="role-list">
+        <div class="role-item">
+          <div class="role-dot"></div>
+          <div class="role-content">
+            <p class="role-title">3D 의료 데이터 전처리 파이프라인</p>
+            <p class="role-body">SimpleITK를 활용해 .nii(NIfTI) 포맷의 이미지와 라벨 간 공간적 불일치를 해결했다. sitk.Resample로 Voxel spacing과 Origin을 통일하고, 다양한 좌표계(LPS, LSP 등)에서 축을 재배열해 모델 입력과 라벨 픽셀 공간이 정확히 매핑되도록 구성했다.</p>
+          </div>
+        </div>
+        <div class="role-item">
+          <div class="role-dot"></div>
+          <div class="role-content">
+            <p class="role-title">3D Slicer 기반 시각적 검증</p>
+            <p class="role-body">Coronal View 기준 30개 슬라이스를 검토하며 신장 형태와 라벨 마스크가 정확히 겹치는지 확인했다. 코드 검증만으로는 잡히지 않는 공간 왜곡을 시각적으로 걸러내는 과정이었다.</p>
+          </div>
+        </div>
+        <div class="role-item">
+          <div class="role-dot"></div>
+          <div class="role-content">
+            <p class="role-title">nnU-Net 학습용 데이터셋 포맷팅</p>
+            <p class="role-body">3D 분할 SOTA 모델인 nnU-Net의 데이터셋 구조 요구사항에 맞춰 전처리된 데이터를 규격화했다.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-divider"></div>
+      <div class="insight-box">
+        모델 성능은 아키텍처보다 전처리의 정확성에 더 크게 좌우된다는 것을 실제로 경험했다. 2D RGB와 달리 공간 좌표계와 Voxel 정보를 포함하는 3D 의료 데이터 특성을 이해하고, 코드와 시각적 검증을 함께 쓰는 습관을 갖게 됐다.
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <p class="section-label">학력</p>
+    <div class="edu-list">
+      <div class="edu-item">
+        <span class="edu-year">2024 –<br>2026</span>
+        <div>
+          <p class="edu-school">금오공과대학교</p>
+          <p class="edu-dept">소프트웨어공학부</p>
+          <span class="edu-note">편입 · 2026년 2월 졸업 예정</span>
+        </div>
+      </div>
+      <div class="edu-item">
+        <span class="edu-year">2020 –<br>2024</span>
+        <div>
+          <p class="edu-school">호서대학교</p>
+          <p class="edu-dept">전자공학과 · 소프트웨어 개발 진로를 위해 편입 결정</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  김여준 포트폴리오 · 2026
+</footer>
+
+</body>
+</html>
